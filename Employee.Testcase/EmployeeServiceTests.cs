@@ -1,6 +1,8 @@
 ﻿using EMployemanage.Data;
 using EMployemanage.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Moq;
 using System;
@@ -24,7 +26,7 @@ namespace Employee.Testcase
         {
             var logger = new Mock<ILogger<EmployeeService>>();
 
-            return new EmployeeService(context, logger.Object);
+            return new EmployeeService(context, logger.Object, new MemoryCache(new MemoryCacheOptions()), new Mock<IDistributedCache>().Object);
         }
         [Fact]
         public async Task GetByIdAsync_ShouldReturnEmployee_WhenEmployeeExists()
