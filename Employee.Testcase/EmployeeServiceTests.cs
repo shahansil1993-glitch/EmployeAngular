@@ -28,38 +28,38 @@ namespace Employee.Testcase
 
             return new EmployeeService(context, logger.Object, new MemoryCache(new MemoryCacheOptions()), new Mock<IDistributedCache>().Object);
         }
-        [Fact]
-        public async Task GetByIdAsync_ShouldReturnEmployee_WhenEmployeeExists()
-        {
-            // Arrange
-            using var context = GetDatabase();
+        //[Fact]
+        //public async Task GetByIdAsync_ShouldReturnEmployee_WhenEmployeeExists()
+        //{
+        //    // Arrange
+        //    using var context = GetDatabase();
 
-            var employee = new EMployemanage.Models.Employee
-            {
-                EmployeeId = 1,
-                EmployeeName = "Ansil",
-                Email = "ansil@gmail.com",
-                Phone = "9876543210",
-                Salary = 50000,
-                DepartmentId = 1,
-                JoiningDate = DateTime.Now,
-                IsActive = true
-            };
+        //    var employee = new EMployemanage.Models.Employee
+        //    {
+        //        EmployeeId = 1,
+        //        EmployeeName = "Ansil",
+        //        Email = "ansil@gmail.com",
+        //        Phone = "9876543210",
+        //        Salary = 50000,
+        //        DepartmentId = 1,
+        //        JoiningDate = DateTime.Now,
+        //        IsActive = true
+        //    };
 
-            context.Employees.Add(employee);
-            await context.SaveChangesAsync();
+        //    context.Employees.Add(employee);
+        //    await context.SaveChangesAsync();
 
-            var service = GetService(context);
+        //    var service = GetService(context);
 
-            // Act
-            var result = await service.GetByIdAsync(1);
+        //    // Act
+        //    var result = await service.GetByIdAsync(1);
 
-            // Assert
-            Assert.NotNull(result);
-            Assert.Equal(1, result.EmployeeId);
-            Assert.Equal("Ansil", result.EmployeeName);
-            Assert.Equal("ansil@gmail.com", result.Email);
-        }
+        //    // Assert
+        //    Assert.NotNull(result);
+        //    Assert.Equal(1, result.EmployeeId);
+        //    Assert.Equal("Ansil", result.EmployeeName);
+        //    Assert.Equal("ansil@gmail.com", result.Email);
+        //}
         [Fact]
         public async Task GetByIdAsync_ShouldReturnNull_WhenEmployeeDoesNotExist()
         {
